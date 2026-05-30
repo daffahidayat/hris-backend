@@ -53,7 +53,7 @@ class AuthController extends Controller
         // Cek kalau email gak ketemu atau password salah
         if (!$user || !Hash::check($request->password, $user->password)) {
             return response()->json([
-                'message' => 'Email atau Password salah bro!'
+                'message' => 'Email atau Password salah!'
             ], 401);
         }
 
@@ -62,6 +62,7 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'Login sukses!',
             'data' => $user,
+            'role' => $user->role, // <-- INI TAMBAHANNYA BIAR IONIC TAU ROLE-NYA
             'access_token' => $token,
             'token_type' => 'Bearer',
         ]);
